@@ -2,6 +2,12 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2026-12-30: the microphone permission line comes out of the app (branch claude/no-microphone-line, pull request, NOT merged; app.json version and build number unchanged at 1.1.4 build 9, so raise the build number to 10 or higher before merging; this changes app.json, so merging starts a build unless the merge commit carries `[eas skip]`). For the next version, not a release of its own.
+  - Why: every build carried "Allow Swirl to access your microphone" (NSMicrophoneUsageDescription) in its Info.plist, though the app never records sound. The expo-camera and expo-image-picker plugins add that line unless told not to. Found when the builds made on Brian's Mac were checked on Dec 28 and 29. A permission line the app has no use for is best left out.
+  - What changed: app.json only. `microphonePermission: false` on the expo-camera and expo-image-picker plugins. Photos are taken as pictures only (`mediaTypes: ['images']`), and nothing in src/ asks for the microphone or records video.
+  - Checked: `npx expo config --type introspect` no longer shows NSMicrophoneUsageDescription; the camera, photo library and Face ID lines are word for word as before; `ios.entitlements` is still `{}`. npx tsc --noEmit clean.
+  - Not run in the simulator or on a phone. One look on the phone once it is in a build: take a photo with the camera and choose one from the library. Inventory Tracker has had the same setting from its first build and takes photos on Brian's phone.
+  - Noticed, not changed: expo-camera is in package.json and in the plugins, but nothing in src/ imports it (label photos go through expo-image-picker). It could come out in a later version, after a look at whether anything else needs it.
 - 2026-12-28: Version 1.1.4 build 9 (from 1.1.3 build 8; branch claude/keyboard-tasting-notes, pull request, NOT merged). The keyboard no longer covers the Tasting notes box.
   - What changed: src/screens/TastingForm.tsx only (the form's ScrollView takes `automaticallyAdjustKeyboardInsets`, the KeyboardAvoidingView is off on iOS so the two do not both move the page, and the Tasting notes box gets `scrollEnabled={false}` so the page scrolls, not the box). app.json: version 1.1.4, ios.buildNumber 9.
   - Why: in the simulator sweep of Dec 27 the page jumped up and the Tasting notes box was hidden while typing. The patch is the one tested there (pictures: swirl-notes-behind-keyboard-before.png, swirl-notes-after-fix.png), applied unchanged.

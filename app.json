@@ -35,14 +35,16 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Swirl uses the camera to photograph wine labels for your tasting journal."
+          "cameraPermission": "Swirl uses the camera to photograph wine labels for your tasting journal.",
+          "microphonePermission": false
         }
       ],
       [
         "expo-image-picker",
         {
           "photosPermission": "Swirl lets you attach photos of wine labels from your library to your tasting journal.",
-          "cameraPermission": "Swirl uses the camera to photograph wine labels for your tasting journal."
+          "cameraPermission": "Swirl uses the camera to photograph wine labels for your tasting journal.",
+          "microphonePermission": false
         }
       ]
     ],
