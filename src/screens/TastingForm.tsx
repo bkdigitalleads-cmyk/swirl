@@ -227,6 +227,7 @@ export default function TastingFormModal({ visible, tastingId, onClose }: Props)
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={cancel}>
       <KeyboardAvoidingView
+        enabled={Platform.OS !== 'ios'}
         style={{ flex: 1, backgroundColor: theme.bg }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
@@ -244,7 +245,7 @@ export default function TastingFormModal({ visible, tastingId, onClose }: Props)
           </Pressable>
         </View>
 
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <View style={styles.photoRow}>
             {photoTiles.map((t, i) => (
               <View key={t.key} style={styles.photoWrap}>
@@ -401,6 +402,7 @@ export default function TastingFormModal({ visible, tastingId, onClose }: Props)
               placeholder="Aroma, palate, finish — dark cherry, soft tannins, long finish. Where and with whom?"
               placeholderTextColor={theme.textFaint}
               multiline
+              scrollEnabled={false}
             />
           </Card>
 
