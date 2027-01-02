@@ -11,6 +11,7 @@
    - Fix: keep `children` mounted and render the lock screen as an absolute-fill overlay on top of it.
 
 3. [MED] Prices typed with a comma decimal are stored 100x too high
+   - FIXED in the version after 1.1.4 (branch claude/comma-decimal-and-trial-line, pull request, not merged yet; the version number goes here when it ships)
    - Where: src/money.ts:8 (strips every comma), src/screens/TastingForm.tsx:323 (`keyboardType="decimal-pad"`)
    - What happens: with a comma-decimal region (most of Europe and Latin America outside Mexico), the decimal pad shows ",". The user enters `24,99` for a bottle, and it is saved and shown as $2,499 in the list, the PDF notebook and the CSV.
    - Fix: when the input has a comma and no period, and the comma is followed by 1 or 2 trailing digits, treat it as the decimal point. Otherwise strip it as a thousands separator. (Alternatively, normalize using the locale's decimal separator.)

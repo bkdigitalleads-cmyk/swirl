@@ -156,7 +156,8 @@ export default function PaywallModal({ privacyUrl }: { privacyUrl: string }) {
             Never forget{'\n'}a great wine
           </Text>
           <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
-            Start with {weeklyTrial ?? '3 days free'}. Every bottle rated, remembered, and ready when you are back in the aisle.
+            {weeklyTrial ? `Start with ${weeklyTrial}. ` : ''}
+            Every bottle rated, remembered, and ready when you are back in the aisle.
           </Text>
 
           <View style={styles.features}>
