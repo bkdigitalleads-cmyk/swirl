@@ -2,6 +2,10 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2027-01-01: Website only, no app build (app.json still 1.1.4 build 9; branch claude/site-dashes, pull request, merged on Brian's word the same evening). Every em dash on the site pages is gone (docs/index.html docs/privacy.html): each one became a comma, a colon, a full stop or a pair of brackets, and the page titles use a bar before the app name. No sentence changed its meaning; the privacy page says exactly what it said.
+  - Why: the Jan 1 health check found the site text still carried em dashes (the rule for text other people read is none).
+  - Noticed, not changed: The front page says "Swirl Pro unlocks"; the newer apps avoid that word.
+  - Checked: no em dash or &mdash; left in the changed pages (script count), the page's structured data still parses, tag counts unchanged, npx tsc --noEmit passes. .eas/workflows/deploy.yml does not list these files, so the merge starts no EAS build.
 - 2026-12-28: Version 1.1.4 build 9 (from 1.1.3 build 8; branch claude/keyboard-tasting-notes, pull request, NOT merged). The keyboard no longer covers the Tasting notes box.
   - What changed: src/screens/TastingForm.tsx only (the form's ScrollView takes `automaticallyAdjustKeyboardInsets`, the KeyboardAvoidingView is off on iOS so the two do not both move the page, and the Tasting notes box gets `scrollEnabled={false}` so the page scrolls, not the box). app.json: version 1.1.4, ios.buildNumber 9.
   - Why: in the simulator sweep of Dec 27 the page jumped up and the Tasting notes box was hidden while typing. The patch is the one tested there (pictures: swirl-notes-behind-keyboard-before.png, swirl-notes-after-fix.png), applied unchanged.
